@@ -18,7 +18,7 @@ services:
       - ${HOME}/.ccache:/var/lib/exporter/.ccache:ro
 
   grafana:
-    image: grafana/grafana:13.3.1
+    image: grafana/grafana:13.3.2
     depends_on:
       - prometheus
     networks:
@@ -42,7 +42,7 @@ services:
       - grafana-data:/var/lib/grafana
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     networks:
       prometheus:
     pid: 'host'
@@ -76,7 +76,7 @@ services:
   # Use the Grafana image renderer to render the example ccache dashboard as a PNG.
   # The renderer is only started when needed.
   renderer:
-    image: grafana/grafana-image-renderer:v5.12.11
+    image: grafana/grafana-image-renderer:v5.12.12
     profiles:
       - screenshot
     networks:
